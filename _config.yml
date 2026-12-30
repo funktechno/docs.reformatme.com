@@ -57,5 +57,5 @@ aux_links:
 color_scheme: nil
 
 # Google Analytics Tracking (optional)
-# e.g, UA-1234567-89
-ga_tracking: UA-102829142-26
+# e.g, G-XXXXXXXXXX
+ga_tracking: G-CVHK4SX2H0
