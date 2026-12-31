@@ -39,7 +39,3 @@ Every answer of the API also carries its version in the `Release` header, as `Re
 ## OpenAPI
 
 The API describes itself in OpenAPI 3.1 at [`/v1/docs/openapi.json`]({{ site.api_url }}/v1/docs/openapi.json), for tools that generate clients. [`/v1/docs`]({{ site.api_url }}/v1/docs) shows that file as a page.
-
-## The 2018 addresses
-
-`POST /` with `?token=` still works as before. See [the 2018 API]({{ '/docs/legacy/' | relative_url }}).

@@ -4,6 +4,8 @@ title: Errors
 nav_order: 6
 description: The errors of the ReformatMe API, what each one means and what to do about it.
 permalink: /docs/errors/
+redirect_from:
+  - /docs/responses/
 ---
 
 # Errors

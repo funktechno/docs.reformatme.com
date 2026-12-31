@@ -95,7 +95,3 @@ Each message counts as one request, so a busy channel uses up a small plan quick
 | `/slug My New Page` | `&f=slugify` | my-new-page |
 
 `uppercase` and `slugify` need a paid plan.
-
-## Addresses from before 2026
-
-`https://api.reformatme.com/?t=slack&token=…` and `https://api.reformatme.com/slack?token=…` keep working. There is no need to change a command that uses them.

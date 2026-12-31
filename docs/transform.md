@@ -4,6 +4,8 @@ title: Transform
 nav_order: 4
 description: The transform request of the ReformatMe API, its parameters and its answer.
 permalink: /docs/transform/
+redirect_from:
+  - /docs/parameters/
 ---
 
 # Transform

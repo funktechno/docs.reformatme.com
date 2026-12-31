@@ -4,6 +4,8 @@ title: Authentication
 nav_order: 3
 description: How to send your ReformatMe API key, what each plan allows and how the hourly limit works.
 permalink: /docs/authentication/
+redirect_from:
+  - /docs/headers/
 ---
 
 # Authentication
