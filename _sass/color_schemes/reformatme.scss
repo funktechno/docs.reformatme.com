@@ -1,0 +1,36 @@
+// The colours of the shop, reformatme.com: navy, pale blue-grey surfaces, and a blue for links that is dark enough
+// to read (the shop's own #03a9f4 is 2.6:1 on white).
+$rm-navy-900: #1d1e3f;
+$rm-navy-700: #2c2d55;
+
+$body-background-color: #fff;
+$body-heading-color: $rm-navy-700;
+$body-text-color: #434d5d;
+$link-color: #0b67a8;
+$nav-child-link-color: #c9cee0;
+$sidebar-color: $rm-navy-900;
+$base-button-color: #f4f6fb;
+$btn-primary-color: $rm-navy-700;
+$code-background-color: $rm-navy-900;
+$feedback-color: #eef1f9;
+$table-background-color: #fff;
+$search-background-color: #fff;
+$search-result-preview-color: #434d5d;
+$border-color: #dfe6ee;
+
+// Custom properties for _sass/custom/custom.scss, so the same rules serve both schemes.
+$rm-surface: #f4f6fb;
+$rm-muted: #5a6677;
+$rm-inline-code: #2c2d55;
+$rm-ok: #17663a;
+$rm-ok-bg: #e6f4ec;
+$rm-bad: #a8261c;
+$rm-bad-bg: #fdecea;
+$rm-warn: #7a4f00;
+$rm-warn-bg: #fff4d6;
+$rm-focus: #0b67a8;
+$rm-primary: $rm-navy-700;
+$rm-on-primary: #fff;
+
+// Code blocks are dark in both schemes, as on the shop's home page.
+@import "./vendor/accessible-pygments/github-dark";

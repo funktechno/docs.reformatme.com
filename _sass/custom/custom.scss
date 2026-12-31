@@ -1,120 +1,766 @@
-// //
-// // Typography
-// //
-//
-// $body-font-family: -apple-system, BlinkMacSystemFont, "helvetica neue", helvetica, roboto, noto, "segoe ui", arial, sans-serif;
-// $mono-font-family: "SFMono-Regular", Menlo, Consolas, Monospace;
-// $root-font-size: 16px;         // Base font-size for rems
-// $body-line-height: 1.4;
-// $body-heading-line-height: 1.15;
-//
-// //
-// // Colors
-// //
-//
-// $white: #fff;
-//
-// $grey-dk-000: #959396;
-// $grey-dk-100: #5c5962;
-// $grey-dk-200: #44434d;
-// $grey-dk-250: #302d36 !default;
-// $grey-dk-300: #27262b;
-//
-// $grey-lt-000: #f5f6fa;
-// $grey-lt-100: #eeebee;
-// $grey-lt-200: #ecebed;
-// $grey-lt-300: #e6e1e8;
-//
-// $purple-000: #7253ed;
-// $purple-100: #5e41d0;
-// $purple-200: #4e26af;
-// $purple-300: #381885;
-//
-// $blue-000: #2c84fa;
-// $blue-100: #2869e6;
-// $blue-200: #264caf;
-// $blue-300: #183385;
-//
-// $green-000: #41d693;
-// $green-100: #11b584;
-// $green-200: #009c7b;
-// $green-300: #026e57;
-//
-// $body-background-color: $white !default;
-// $sidebar-color: $grey-lt-000 !default;
-// $code-background-color: $grey-lt-000 !default;
+// Site styles on top of the theme. Colours come from the scheme (_sass/color_schemes/reformatme*.scss) as custom
+// properties, so every rule below serves the light and the dark scheme. Written for the Sass that GitHub Pages runs
+// (Ruby Sass 3.7): no @use, and no min()/max()/clamp() with mixed units.
 
-// $body-text-color: $grey-dk-100 !default;
-// $body-heading-color: $grey-dk-300 !default;
-// $nav-child-link-color: $grey-dk-100 !default;
-// $link-color: $purple-000 !default;
-// $btn-primary-color: $purple-100 !default;
-// $base-button-color: #f7f7f7 !default;
-//
-// //
-// // Media queries in pixels
-// //
-//
-// $media-queries: (
-//   xs: 320px,
-//   sm: 500px,
-//   md: 740px,
-//   lg: 1120px,
-//   xl: 1400px
-// );
-//
-// //
-// // Spacing
-// //
-//
-// $spacing-unit: 1rem; // 1rem == 16px
-//
-// $spacers: (
-//   sp-0: 0,
-//   sp-1: $spacing-unit * 0.25,
-//   sp-2: $spacing-unit * 0.5,
-//   sp-3: $spacing-unit * 0.75,
-//   sp-4: $spacing-unit,
-//   sp-5: $spacing-unit * 1.5,
-//   sp-6: $spacing-unit * 2,
-//   sp-7: $spacing-unit * 2.5,
-//   sp-8: $spacing-unit * 3,
-//   sp-9: $spacing-unit * 3.5,
-//   sp-10: $spacing-unit * 4
-// );
-//
-// $sp-1: map-get($spacers, sp-1); // 0.25 rem == 4px
-// $sp-2: map-get($spacers, sp-2); // 0.5  rem == 8px
-// $sp-3: map-get($spacers, sp-3); // 0.75 rem == 12px
-// $sp-4: map-get($spacers, sp-4); // 1    rem == 16px
-// $sp-5: map-get($spacers, sp-5); // 1.5  rem == 24px
-// $sp-6: map-get($spacers, sp-6); // 2    rem == 32px
-// $sp-7: map-get($spacers, sp-7); // 2.5  rem == 40px
-// $sp-8: map-get($spacers, sp-8); // 3    rem == 48px
-// $sp-9: map-get($spacers, sp-9); // 4    rem == 48px
-// $sp-10: map-get($spacers, sp-10); // 4.5  rem == 48px
-//
-// //
-// // Borders
-// //
-//
-// $border: 1px solid;
-// $border-radius: 4px;
-// $border-color: $grey-lt-100;
-//
-// //
-// // Grid system
-// //
-//
-// $gutter-spacing: $sp-6;
-// $gutter-spacing-sm: $sp-4;
-// $nav-width: 232px;
-// $content-width: 800px;
-//
-// $media-queries: (
-//   xs: 320px,
-//   sm: 500px,
-//   md: 740px,
-//   lg: 800px,
-//   xl: 1316px
-// );
+:root {
+  --rm-bg: #{$body-background-color};
+  --rm-surface: #{$rm-surface};
+  --rm-border: #{$border-color};
+  --rm-text: #{$body-text-color};
+  --rm-heading: #{$body-heading-color};
+  --rm-muted: #{$rm-muted};
+  --rm-link: #{$link-color};
+  --rm-inline-code: #{$rm-inline-code};
+  --rm-code-bg: #{$code-background-color};
+  --rm-code-text: #e6edf3;
+  --rm-code-muted: #aab4c4;
+  --rm-side: #{$sidebar-color};
+  --rm-side-text: #c9cee0;
+  --rm-side-strong: #fff;
+  --rm-side-hover: rgba(255, 255, 255, 0.08);
+  --rm-accent: #ffba00;
+  --rm-primary: #{$rm-primary};
+  --rm-on-primary: #{$rm-on-primary};
+  --rm-ok: #{$rm-ok};
+  --rm-ok-bg: #{$rm-ok-bg};
+  --rm-bad: #{$rm-bad};
+  --rm-bad-bg: #{$rm-bad-bg};
+  --rm-warn: #{$rm-warn};
+  --rm-warn-bg: #{$rm-warn-bg};
+  --rm-focus: #{$rm-focus};
+  --rm-radius: 6px;
+  --rm-tap: 44px;
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Page
+// ---------------------------------------------------------------------------------------------------------------
+
+:focus-visible {
+  outline: 2px solid var(--rm-focus);
+  outline-offset: 2px;
+}
+
+.main-content {
+  h1 {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  h2 {
+    margin-top: 2.5rem;
+    font-weight: 600;
+  }
+
+  h3 {
+    font-weight: 600;
+  }
+
+  // A link inside a sentence is told apart by more than its colour.
+  p a:not(.btn),
+  li a:not(.btn),
+  td a:not(.btn) {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+    background-image: none;
+  }
+
+  // Inline code sits on the page, not on the dark block colour.
+  :not(pre):not(figure) > code {
+    padding: 0.1em 0.35em;
+    color: var(--rm-inline-code);
+    background-color: var(--rm-surface);
+    border-color: var(--rm-border);
+    font-size: 0.9em;
+  }
+}
+
+.btn {
+  min-height: var(--rm-tap);
+  padding: 0.6em 1.1em;
+  line-height: 1.5;
+  border-radius: var(--rm-radius);
+  box-shadow: none;
+  border: 1px solid var(--rm-border);
+  color: var(--rm-heading);
+  text-decoration: none;
+
+  &.btn-primary {
+    color: var(--rm-on-primary);
+    background-color: var(--rm-primary);
+    background-image: none;
+    border-color: var(--rm-primary);
+
+    &:hover,
+    &:focus-visible {
+      color: var(--rm-on-primary);
+      background-color: var(--rm-primary);
+      background-image: none;
+      filter: brightness(1.15);
+    }
+  }
+}
+
+// Code blocks: dark in both schemes, no frame, and a copy button that can be seen on the dark colour.
+div.highlighter-rouge,
+figure.highlight {
+  border-radius: var(--rm-radius);
+
+  div.highlight,
+  pre.highlight {
+    border: 0;
+    border-radius: var(--rm-radius);
+    background: var(--rm-code-bg);
+  }
+
+  .highlight {
+    background: var(--rm-code-bg);
+  }
+
+  // Text the highlighter gives no colour of its own, such as a command's name.
+  pre,
+  code {
+    color: var(--rm-code-text);
+  }
+
+  // The shell highlighter's "built-in" and "variable" colours are too dim on navy.
+  .highlight .nb,
+  .highlight .nv {
+    color: #ffa657;
+  }
+
+  > button {
+    width: 1.1rem;
+    color: var(--rm-code-muted);
+    // Opaque, so a long line that scrolls under the button does not show through it.
+    background: var(--rm-code-bg);
+    border-radius: var(--rm-radius);
+    opacity: 1;
+
+    svg {
+      fill: var(--rm-code-muted);
+    }
+  }
+}
+
+// Screenshots in a guide: framed, and never taller than a good part of the screen.
+.main-content img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 24rem;
+  margin: 0.5rem 0;
+  border: 1px solid var(--rm-border);
+  border-radius: var(--rm-radius);
+}
+
+.table-wrapper {
+  border: 1px solid var(--rm-border);
+  border-radius: var(--rm-radius);
+  box-shadow: none;
+}
+
+th {
+  color: var(--rm-heading);
+  background-color: var(--rm-surface);
+  font-weight: 600;
+}
+
+th,
+td {
+  border-left: 0;
+}
+
+.search-input {
+  color: var(--rm-text);
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Sidebar: navy in both schemes, as the shop's header is
+// ---------------------------------------------------------------------------------------------------------------
+
+.side-bar {
+  color: var(--rm-side-text);
+  border-right: 0 !important;
+
+  .site-header {
+    border-bottom-color: rgba(255, 255, 255, 0.12);
+  }
+
+  .site-title {
+    color: var(--rm-side-strong);
+    background-image: none !important;
+    font-size: 1.25rem !important;
+    letter-spacing: 0.02em;
+
+    b {
+      font-weight: 400;
+      color: var(--rm-side-text);
+    }
+  }
+
+  .rm-title-sub {
+    margin-left: 0.35em;
+    padding-left: 0.6em;
+    border-left: 2px solid var(--rm-accent);
+    font-size: 0.8em;
+    color: var(--rm-side-text);
+  }
+
+  .site-button {
+    min-width: var(--rm-tap);
+    background-image: none !important;
+
+    .icon {
+      color: var(--rm-side-strong);
+    }
+  }
+
+  .nav-list .nav-list-item {
+    .nav-list-link {
+      color: var(--rm-side-text);
+      background-image: none;
+      border-radius: var(--rm-radius);
+
+      &:hover {
+        color: var(--rm-side-strong);
+        background-color: var(--rm-side-hover);
+        background-image: none;
+      }
+
+      &.active {
+        color: var(--rm-side-strong);
+        font-weight: 600;
+        background-color: var(--rm-side-hover);
+        background-image: none;
+        box-shadow: inset 3px 0 0 var(--rm-accent);
+      }
+    }
+
+    .nav-list-expander {
+      color: var(--rm-side-text);
+
+      &:hover {
+        background-image: none;
+        background-color: var(--rm-side-hover);
+      }
+    }
+  }
+
+  .site-footer {
+    color: var(--rm-side-text);
+
+    a {
+      color: var(--rm-side-strong);
+      text-decoration: underline;
+    }
+  }
+
+  .rm-nav-footer {
+    margin: 0 0 0.5rem;
+  }
+}
+
+.aux-nav .site-button {
+  color: var(--rm-link);
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Parts used by the pages
+// ---------------------------------------------------------------------------------------------------------------
+
+.rm-lead {
+  max-width: 38rem;
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: var(--rm-text);
+}
+
+.rm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.5rem 0 2rem;
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+  }
+}
+
+// Two blocks side by side when there is room: what you send, what comes back.
+.rm-pair {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+
+  @include mq(md) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  > div {
+    min-width: 0;
+  }
+
+  h3,
+  h4 {
+    margin: 0 0 0.4rem;
+    font-size: 0.9rem !important;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--rm-heading);
+  }
+
+  div.highlighter-rouge {
+    margin-bottom: 0;
+  }
+}
+
+.rm-note {
+  padding: 0.8rem 1rem;
+  background: var(--rm-surface);
+  border: 1px solid var(--rm-border);
+  border-radius: var(--rm-radius);
+}
+
+.rm-plan {
+  display: inline-block;
+  padding: 0.1em 0.6em;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--rm-heading);
+  background: var(--rm-surface);
+  border: 1px solid var(--rm-border);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+// The function reference: one entry per function, with what goes in and what comes out.
+.rm-fn {
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--rm-border);
+
+  h3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 0.3rem;
+
+    code {
+      font-size: 1rem !important;
+      font-weight: 600 !important;
+    }
+  }
+
+  p {
+    margin: 0 0 0.6rem;
+  }
+
+  .rm-alias {
+    font-size: 0.85rem;
+    color: var(--rm-muted);
+  }
+}
+
+.rm-io {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.3rem 0.8rem;
+  align-items: baseline;
+  margin: 0 0 0.6rem;
+  padding: 0.7rem 0.9rem;
+  font-family: $mono-font-family;
+  font-size: 0.85rem;
+  color: var(--rm-code-text);
+  background: var(--rm-code-bg);
+  border-radius: var(--rm-radius);
+
+  dt {
+    margin: 0;
+    font-family: $body-font-family;
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--rm-code-muted);
+    text-align: left;
+  }
+
+  dd {
+    margin: 0;
+    min-width: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Try it
+// ---------------------------------------------------------------------------------------------------------------
+
+.rm-try {
+  label,
+  legend {
+    display: block;
+    margin-bottom: 0.3rem;
+    padding: 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--rm-heading);
+  }
+
+  fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  input[type="text"],
+  input[type="password"],
+  input[type="number"],
+  select,
+  textarea {
+    width: 100%;
+    min-height: var(--rm-tap);
+    padding: 0.5rem 0.7rem;
+    font-size: 1rem;
+    color: var(--rm-text);
+    background: var(--rm-bg);
+    border: 1px solid var(--rm-muted);
+    border-radius: var(--rm-radius);
+    appearance: none;
+  }
+
+  textarea,
+  .rm-mono {
+    font-family: $mono-font-family;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  textarea {
+    display: block;
+    min-height: 9rem;
+    resize: vertical;
+  }
+
+  select {
+    padding-right: 2rem;
+    background-image: linear-gradient(45deg, transparent 50%, var(--rm-muted) 50%), linear-gradient(135deg, var(--rm-muted) 50%, transparent 50%);
+    background-position: right 1rem center, right 0.65rem center;
+    background-size: 0.35rem 0.35rem;
+    background-repeat: no-repeat;
+  }
+
+  #rm-transform-form > label {
+    margin-top: 1rem;
+  }
+
+  .rm-hint {
+    margin: 0.3rem 0 0;
+    font-size: 0.85rem;
+    color: var(--rm-muted);
+  }
+
+  .rm-problem {
+    margin: 0.3rem 0 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--rm-bad);
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+.rm-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--rm-tap);
+  padding: 0.5rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--rm-heading);
+  background: var(--rm-bg);
+  border: 1px solid var(--rm-muted);
+  border-radius: var(--rm-radius);
+  cursor: pointer;
+  white-space: nowrap;
+
+  &:hover {
+    background: var(--rm-surface);
+  }
+
+  &.rm-button-primary {
+    color: var(--rm-on-primary);
+    background: var(--rm-primary);
+    border-color: var(--rm-primary);
+
+    &:hover {
+      filter: brightness(1.15);
+    }
+  }
+
+  &[disabled] {
+    opacity: 0.6;
+    cursor: default;
+  }
+}
+
+// The key stays at the top while the page scrolls.
+.rm-keybar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  margin: 0 0 1.5rem;
+  padding: 0.9rem 1rem;
+  background: var(--rm-surface);
+  border: 1px solid var(--rm-border);
+  border-radius: var(--rm-radius);
+
+  .rm-keyrow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  input {
+    flex: 1 1 14rem;
+    width: auto;
+    min-width: 0;
+    font-family: $mono-font-family;
+  }
+}
+
+.rm-tabs {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0 0 1.25rem;
+  padding: 0.25rem;
+  overflow-x: auto;
+  background: var(--rm-surface);
+  border: 1px solid var(--rm-border);
+  border-radius: var(--rm-radius);
+
+  button {
+    flex: 1 0 auto;
+    min-height: var(--rm-tap);
+    padding: 0.4rem 0.9rem;
+    font-size: 0.95rem;
+    color: var(--rm-text);
+    background: transparent;
+    border: 0;
+    border-radius: 4px;
+    cursor: pointer;
+
+    &[aria-selected="true"] {
+      font-weight: 600;
+      color: var(--rm-on-primary);
+      background: var(--rm-primary);
+    }
+  }
+}
+
+.rm-route {
+  margin: 0 0 1rem;
+  font-family: $mono-font-family;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+
+  b {
+    margin-right: 0.5em;
+    color: var(--rm-heading);
+  }
+}
+
+.rm-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+
+  @include mq(sm) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  > div {
+    min-width: 0;
+  }
+}
+
+.rm-chips-title {
+  margin: 0.6rem 0 0.3rem !important;
+  font-size: 0.8rem;
+  color: var(--rm-muted);
+}
+
+.main-content .rm-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 0.4rem;
+  padding: 0;
+  list-style: none;
+
+  li {
+    margin: 0;
+
+    &::before {
+      display: none;
+    }
+  }
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    min-height: var(--rm-tap);
+    padding: 0.3rem 0.8rem;
+    font-family: $mono-font-family;
+    font-size: 0.85rem;
+    color: var(--rm-text);
+    background: var(--rm-bg);
+    border: 1px solid var(--rm-muted);
+    border-radius: 999px;
+    cursor: pointer;
+
+    &[aria-pressed="true"] {
+      color: var(--rm-on-primary);
+      background: var(--rm-primary);
+      border-color: var(--rm-primary);
+    }
+
+    .rm-order {
+      font-family: $body-font-family;
+      font-weight: 700;
+    }
+  }
+}
+
+.rm-send {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.25rem 0 2rem;
+}
+
+.rm-panel {
+  margin: 0 0 1.5rem;
+
+  .rm-panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin: 0 0 0.4rem;
+
+    h2,
+    h3 {
+      margin: 0;
+      font-size: 1rem !important;
+    }
+  }
+
+  pre {
+    margin: 0;
+    padding: 0.9rem 1rem;
+    max-height: 28rem;
+    overflow: auto;
+    font-family: $mono-font-family;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: var(--rm-code-text);
+    background: var(--rm-code-bg);
+    border: 0;
+    border-radius: var(--rm-radius);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .rm-empty {
+    margin: 0;
+    padding: 1.5rem 1rem;
+    color: var(--rm-muted);
+    background: var(--rm-surface);
+    border: 1px dashed var(--rm-border);
+    border-radius: var(--rm-radius);
+  }
+}
+
+.rm-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  margin: 0 0 0.6rem;
+  font-size: 0.9rem;
+}
+
+.rm-status {
+  display: inline-block;
+  padding: 0.15em 0.7em;
+  font-weight: 700;
+  border-radius: 999px;
+
+  &.rm-status-ok {
+    color: var(--rm-ok);
+    background: var(--rm-ok-bg);
+  }
+
+  &.rm-status-bad {
+    color: var(--rm-bad);
+    background: var(--rm-bad-bg);
+  }
+
+  &.rm-status-warn {
+    color: var(--rm-warn);
+    background: var(--rm-warn-bg);
+  }
+}
+
+.rm-explain {
+  margin: 0 0 0.6rem;
+  padding: 0.7rem 0.9rem;
+  color: var(--rm-text);
+  background: var(--rm-surface);
+  border: 1px solid var(--rm-border);
+  border-radius: var(--rm-radius);
+}
+
+// JSON in the answer
+.rm-k {
+  color: #7ee787;
+}
+
+.rm-s {
+  color: #a5d6ff;
+}
+
+.rm-n,
+.rm-l {
+  color: #ffa657;
+}
+
+.rm-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}

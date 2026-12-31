@@ -1,0 +1,30 @@
+// The same site for visitors whose system is set to dark. Loaded on top of the light one by _includes/head_custom.html.
+@import "./color_schemes/reformatme";
+
+$color-scheme: dark;
+$body-background-color: #15162d;
+$body-heading-color: #f2f4f8;
+$body-text-color: #d0d6e2;
+$link-color: #7cc4f5;
+$sidebar-color: #101124;
+$base-button-color: #23244a;
+$btn-primary-color: #43458a;
+$code-background-color: #0d0e20;
+$feedback-color: #23244a;
+$table-background-color: #1a1b38;
+$search-background-color: #1a1b38;
+$search-result-preview-color: #d0d6e2;
+$border-color: #34365f;
+
+$rm-surface: #1d1e3f;
+$rm-muted: #a3adbf;
+$rm-inline-code: #e3e7f5;
+$rm-ok: #7ddba0;
+$rm-ok-bg: #12331f;
+$rm-bad: #ffa198;
+$rm-bad-bg: #3d1512;
+$rm-warn: #f5cf6b;
+$rm-warn-bg: #3a2c05;
+$rm-focus: #7cc4f5;
+$rm-primary: #5557a8;
+$rm-on-primary: #fff;
