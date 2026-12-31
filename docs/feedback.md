@@ -1,12 +1,13 @@
 ---
-# Feel free to add content and custom Front Matter to this file.
-# To modify the layout, see https://jekyllrb.com/docs/themes/#overriding-theme-defaults
-
 layout: default
-title: Feedback
+title: Help and feedback
 nav_order: 10
-description: How to provide feedback for ReformatMe service.
+description: How to reach ReformatMe about a problem, a question or a function you miss.
+permalink: /docs/feedback/
 ---
-# Feedback
 
-For bugs and feedback you may report them in the [Contact Us](https://reformatme.com/contact-us/) directly on the website. This is more important for personal customizations for higher level subscription. You may also provide your api keys used in this contact form as well. Public issues and bugs may be reported formally tracked in the github repo for the documentation. You may submit a bug/issue/request [there](https://github.com/lastlink/docs.reformatme.com/issues/new) if you wish it to be publicly tracked.
+# Help and feedback
+
+Write to us through [Contact us]({{ site.shop_url }}/contact-us/) on reformatme.com about a problem with your key or plan, or a function you miss. Say which request you sent and what came back. Leave your API key out: the mail address of your account is enough for us to find it.
+
+A mistake in these pages can be reported, or fixed, [on GitHub](https://github.com/funktechno/docs.reformatme.com/issues).

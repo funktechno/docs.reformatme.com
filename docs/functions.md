@@ -1,93 +1,59 @@
 ---
-# Feel free to add content and custom Front Matter to this file.
-# To modify the layout, see https://jekyllrb.com/docs/themes/#overriding-theme-defaults
-
 layout: default
 title: Functions
-nav_order: 2
-description: Functions available for ReformatMe service.
+nav_order: 5
+description: Every function of the ReformatMe API with the plan it needs and an example.
+permalink: /docs/functions/
 ---
+
 # Functions
 {: .no_toc }
 
-Any first level attributes in the json sent will be attempt to be changed as per the function used. Multiple function calls are supported, but they will all be applied. The order given of the functions to be used will be how when they are applied. An attribute `changed` will return **1** if any changes are done or **0** if none are successfully performed. Response is returned with escape characters. May give an optional parameter if there are requests to make this transformation configurable.
+Name the functions in `f`, separated by commas. They run from left to right, each on the result of the one before.
+{: .rm-lead }
 
-Premium function use the `f` parameter and are comma separated. E.g. `&f=reverse,uppercase` would first reverse any text in the 1st level json request body attributes and then make all these text uppercase.
+```bash
+curl -X POST "https://api.reformatme.com/v1/transform?f=uppercase,reverse" \
+  -H "X-Api-Key: YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"a": "Hello World"}'
+```
 
-## Functions supported
-{: .no_toc .text-delta }
-
-* TOC
-{:toc}
-
-## Replace (free) - (replace)
-
-Main function is the **replace** function. With the replace key `py` replaced with `https://www.google.com/search?q=`
-{: .fs-5 .fw-300 }
-
-{% raw %}
-```js
-### pass api key, keyword to filter, and replacement value
-POST https://api.reformatme.com/?token={{token}}&key=py&r=https://www.google.com/search?q= HTTP/1.1
-Accept: application/json
-
+```json
 {
-    "body":"I would like a google pypizza search",
-    "body2":"I would like a google pypizza search"
+  "changed": true,
+  "functions": ["uppercase", "reverse"],
+  "result": {
+    "a": "DLROW OLLEH"
+  }
 }
 ```
 
+The examples below are the API's own answers. `GET /v1/functions` returns the current list.
 
-Expected response body:
+| Function | Plan | What it does |
+|---|---|---|
+{% for fn in site.data.functions -%}
+| [`{{ fn.name }}`](#{{ fn.name }}) | {{ fn.plan | capitalize }} | {{ fn.description | replace: '|', '&#124;' }} |
+{% endfor %}
 
-```js
-{
-  "body": "I would like a google https:\/\/www.google.com\/search?q=pizza search",
-  "body2": "I would like a google https:\/\/www.google.com\/search?q=pizza search",
-  "changed": 1
-}
-```
+A function marked Basic is also in Pro and Enterprise. `replace` is in every plan.
 
-## Reverse (premium) - (rev, reverse)
+## Each function
 
-**Reverses** order of the text.
+{% for fn in site.data.functions %}
+<div class="rm-fn">
+  <h3 id="{{ fn.name }}"><code>{{ fn.name }}</code> <span class="rm-plan">{{ fn.plan | capitalize }}</span>{% if fn.aliases.size > 0 %} <span class="rm-alias">short name: {{ fn.aliases | join: ", " }}</span>{% endif %}</h3>
+  <p>{{ fn.description }}</p>
+  <dl class="rm-io">
+    <dt>Address</dt><dd>/v1/transform?{{ fn.query | escape }}</dd>
+    <dt>Sent</dt><dd>{{ fn.input | escape }}</dd>
+    <dt>Returned</dt><dd>{{ fn.output | escape }}</dd>
+  </dl>
+  <p><a href="{{ '/try/' | relative_url }}?{{ fn.try | escape }}">Try {{ fn.name }}</a></p>
+</div>
+{% endfor %}
 
-```js
-POST https://api.reformatme.com/?token={{token}}f=reverse HTTP/1.1
-Accept: application/json
+## A function you miss
 
-{
-    "body":"I would like a google pypizza search"
-}
-```
-
-## Uppercase (premium) - (upper, uppercase)
-
-Makes all text **uppercase**.
-
-```js
-POST https://api.reformatme.com/?token={{token}}f=uppercase HTTP/1.1
-Accept: application/json
-
-{
-    "body":"I would like a google pypizza search"
-}
-```
-
-## Lowercase (premium) - (lower, lowercase)
-
-Makes all text **lowercase**.
-
-```js
-POST https://api.reformatme.com/?token={{token}}f=lowercase HTTP/1.1
-Accept: application/json
-
-{
-    "body":"I would like a google pypizza search"
-}
-```
-{% endraw %}
-
-## Request More
-
-Follow instructions on the [Feedback Page](/docs/feedback) in requesting more function support.
+[Tell us]({{ '/docs/feedback/' | relative_url }}) which one and what you would use it for.

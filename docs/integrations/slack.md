@@ -3,152 +3,95 @@ layout: default
 title: Slack
 parent: Integrations
 nav_order: 1
-description: Instructions on how to setup the ReformatMe slack integration.
+description: Set up a Slack command that reformats your message with ReformatMe.
+permalink: /docs/integrations/slack/
 ---
 
-# Slack Integration
+# Slack
 {: .no_toc }
 
-Can setup custom messages not normally supported for users. Slack requires that service responds in less than 3 seconds (reference) to avoid a temporary error. If this is occuring please give use [feedback](/docs/feedback). Will only respond if response is changed. Will be blank otherwise. Still counts against limit.
+A command in Slack, such as `/gl`, sends your message to ReformatMe and gets it back reformatted.
+{: .rm-lead }
 
 * TOC
 {:toc}
 
----
+## How it works
 
-## Configuration
+You make a Slack app in your workspace and give its command the address of ReformatMe. The address says which key to use and what to change:
 
-Get started by navigating to your slack workspace's settings.
+```
+https://api.reformatme.com/v1/integrations/slack?token=YOUR_API_KEY&key=*gl&r=https://www.google.com/search?q=
+```
 
-### Slash Commands (limited)
-Simple limited response only visible to messenger and not all users. 
+With this address, typing `/gl find *glpizza` gives:
 
-Open Workspace settings
+```
+find https://www.google.com/search?q=pizza
+```
 
-![workspace settings](/assets/images/slack/workspace-settings.png)
+| Part of the address | Meaning |
+|---|---|
+| `token` | Your ReformatMe API key |
+| `key`, `r`, `f` and the others | The same as for [Transform]({{ '/docs/transform/#parameters' | relative_url }}). Without `f`: `replace` |
+| `oauth` | The bot token of your Slack app (`xoxb-…`). With it, the answer is posted in the channel for everyone. Without it, only you see it |
 
-Then click on Configure Apps
+Good to know:
 
-![configure apps](/assets/images/slack/account-configure-apps.png)
+- When the message has nothing to change, ReformatMe answers nothing and Slack shows nothing.
+- Every command counts as one request of your hourly limit, changed or not.
+- Slack waits 3 seconds for an answer. [Tell us]({{ '/docs/feedback/' | relative_url }}) if you see Slack's timeout message.
+- Your key and the bot token are part of the address, so everyone who can open the app's settings in Slack can read them. Make the app in a workspace where that is fine.
 
-Then click on Configure Apps
+## Set up a command
 
-![custom integrations](/assets/images/slack/manage-custom-integrations.png)
+The pictures are from 2019. Slack's pages have changed since, but the steps and their names are the same.
+{: .rm-note }
 
-Then click on Slack Commands
+1. Make a [new Slack app](https://api.slack.com/apps?new_app=1). Any name works, for example `reformatme`. Choose your workspace.
 
-![slack commands](/assets/images/slack/slack-commands.png)
+   ![The form that creates a Slack app]({{ '/assets/images/slack/create-a-app.png' | relative_url }})
 
-Then click on Add Configuration
+2. Open **Slash Commands** and choose **Create New Command**.
 
-![add configuration](/assets/images/slack/command-add-configuration.png)
+   ![Slash Commands in the app's menu]({{ '/assets/images/slack/features-slash-commands.png' | relative_url }})
 
-Type any command that hasn't been used yet in your workspace such as `/rgl` for a google search link. 
-Click green button label **Add Slash Command Integration**
+3. Fill in the command, for example `/gl`, and put the ReformatMe address in **Request URL**. Leave "Escape channels, users, and links" off.
 
-![](/assets/images/slack/add-slash-command-integration.png)
+   ![The form of a new command with the request URL]({{ '/assets/images/slack/create-new-command-form.png' | relative_url }})
 
-{% raw %}
-Then in URL give proper api request to reformatme. Such as `https://api.reformatme.com/?t=slack&token={{token}}&key=*gl&r=https://www.google.com/search?q`. Make sure **Method** is `POST`. You may add hints to understand the command under **Autocomplete help text** such as `Change *gl keyword for google search` Leave `Escape channels, users, and links` off.
-{% endraw %}
+4. Choose **Install App to Workspace**.
 
-![](/assets/images/slack/slack-cmd-integration-settings.png)
+   ![The button that installs the app]({{ '/assets/images/slack/install-app-to-workspace.png' | relative_url }})
 
-![](/)
+5. Type the command in Slack: `/gl find *glpizza`.
 
-### App private command (limited)
-Simple limited response only visible to messenger and not all users. Similar instructions to [Slash Commands (limited)](#slash-commands-limited), but for custom app.
+## Answer in the channel
 
-manage apps
+Without `oauth`, only the person who typed the command sees the answer. To post it in the channel under their name:
 
-### App public command (recommended)
+1. In the app, open **OAuth & Permissions** and give the bot the permissions to post messages (`chat:write`, `chat:write.customize`) and to read names (`users:read`).
 
-If setup properly will respond with formatted email for all users in the group/slack channel to see with the command requester's name over the bot.
+   ![OAuth and Permissions in the app's menu]({{ '/assets/images/slack/features-oauth-permissions.png' | relative_url }})
 
-1. Open Manage apps if you already have an internal custom app or
+2. Install the app again. Slack asks for this after every change of permissions.
+3. Copy the **Bot User OAuth Token** and add it to the address of the command as `&oauth=xoxb-…`.
+4. In a private channel, invite the app first: `/invite @reformatme`.
 
-![workspace settings](/assets/images/slack/workspace-settings.png)
+## Change every message
 
-1. If don't have a custom app yet for your application create a new one. Setup a [New app](https://api.slack.com/apps?new_app=1). Type in the app name. Can be `reformatme` or a different name. Choose the development slack workspace as the one you'd like this custom app added to.
+Slack can send every message of a channel to ReformatMe instead of only commands. In the app, open **Event Subscriptions**, put the same address in **Request URL** and subscribe to the message events you want (`message.channels`, `message.groups` or `message.im`). Add `oauth` to the address, or nothing can be posted back.
 
-![create a slack app](/assets/images/slack/create-a-app.png)
+![Event Subscriptions with a request URL]({{ '/assets/images/slack/event-subscriptions.png' | relative_url }})
 
-Setup bot user.
+Each message counts as one request, so a busy channel uses up a small plan quickly. One app has one address for events, so one change per app.
 
-![](/assets/images/slack/features-bot-user.png)
+## Examples
 
-![](/assets/images/slack/add-a-bot-user.png)
+| Command typed | Address ends with | Slack shows |
+|---|---|---|
+| `/gl find *glpizza` | `&key=*gl&r=https://www.google.com/search?q=` | find https://www.google.com/search?q=pizza |
+| `/shout hello` | `&f=uppercase` | HELLO |
+| `/slug My New Page` | `&f=slugify` | my-new-page |
 
-![](/assets/images/slack/add-bot-user.png)
-
-Setup your oauth and permissions correctly.
-
-![](/assets/images/slack/features-oauth-permissions.png)
-
-Add all of the permissions as seen in this image and click **Save Changes**
-Note: if you'd like to restrict api token usage you may Contact Us for ip addresses used.
-
-![oauth permissions](/assets/images/slack/permissions.png)
-
-After these changes click **Install App to Workspace**.
-Note: you will need to **Reinstall App** and update Oauth Access Token used in custom commands if the Scopes are ever changed.
-
-![Install App to Workspace](/assets/images/slack/install-app-to-workspace.png)
-
-Take note of you **OAuth Access Token**. This will be used in public commands in the `&oauth=` url parameter.
-
-Next click on Slash Commands
-
-![](/assets/images/slack/features-slash-commands.png)
-
-Then Create New Command
-
-![](/assets/images/slack/create-new-command.png)
-
-Then fill out the form similar to this image and click save.
-
-{% raw %}
-Setup the **Request URL** depending on the function desired. If it's a public function you must use the **OAuth Access Token** previously generated.
-  * E.g. `https://api.reformatme.com/?t=slack&token={{token}}&key=*gl&r=https://www.google.com/search?q=&oauth={{slackOauth}}`
-{% endraw %}
-
-![](/assets/images/slack/create-new-command-form.png)
-
-Try out the command in slack.
-* `/glpublic Test googlee pizza search *glpizza`
-
-If it is a private channel you may need to invite the bot to participate. `/invite @reformatme`
-
-![](/)
-
-### App all messages (visible to all)
-
-May want reformatme to listen to all messages sent and respond if keyword found. Listening to every message may exceed limit quickly. Not recommended for lower plans. 
-
-You would set this up using the Event Subscriptions and then specify the channel you'd like to listen to. You're only able to run one url for the event subscriptions so you could only do one ReformatMe transformation. You'd also need to setup the events you'd like to listen for. Such as Workspace Events/Bot Events: message.groups, message.channels, or message.im. App Unfurl Domains are not supported.
-
-![](/assets/images/slack/event-subscriptions.png)
-
----
-
-## Example commands
-{% raw %}
-Command, 
-* `/glpublic test *glpizza`
-  * Request URL `https://api.reformatme.com/?t=slack&token={{token}}&key=*gl&r=https://www.google.com/search?q&oauth={{slackOauth}}`
-  * Response in slack **test https://www.google.com/search?q=pizza**
-* `/glprivate I would like a google <*gl|pizza> search`
-  * Request URL `https://api.reformatme.com/?t=slack&token={{token}}&key=*gl&r=https://www.google.com/search?q`
-  * Response in slack **I would like a google [pizza](https://www.google.com/search?q=) search**
-{% endraw %}
-
----
-
-## Slack builder
-
-Since all messages sent through ReformatMe are `POST` messages to the slack api service you may use the more advanced formatting service not available to most users. All formatting options in https://api.slack.com/docs/message-formatting should now be available in the main message besides attachments. You can experiment with them using the slack [Message Builder](https://api.slack.com/docs/messages/builder?msg=%7B%22text%22%3A%22I%20am%20a%20test%20message%20http%3A%2F%2Fslack.com%22%7D)
-
-
-One formatting example is [Linking to URLs](https://api.slack.com/docs/message-formatting#linking_to_urls) in this [template](https://api.slack.com/docs/messages/builder?msg=%7B%22text%22%3A%22I%20am%20a%20test%20message%20%3Chttp%3A%2F%2Fslack.com%7Cslack%3E%22%7D)
-
----
+`uppercase` and `slugify` need a paid plan.

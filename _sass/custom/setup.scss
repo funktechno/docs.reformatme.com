@@ -1,0 +1,15 @@
+// Defaults for the site's own colours. The theme also compiles its built-in schemes (just-the-docs-light.css and
+// -dark.css, which no page loads) with custom.scss, and those do not set these. The real values are in
+// _sass/color_schemes/reformatme.scss and reformatme-dark.scss.
+$rm-surface: #f4f6fb !default;
+$rm-muted: #5a6677 !default;
+$rm-inline-code: #2c2d55 !default;
+$rm-ok: #17663a !default;
+$rm-ok-bg: #e6f4ec !default;
+$rm-bad: #a8261c !default;
+$rm-bad-bg: #fdecea !default;
+$rm-warn: #7a4f00 !default;
+$rm-warn-bg: #fff4d6 !default;
+$rm-focus: #0b67a8 !default;
+$rm-primary: #2c2d55 !default;
+$rm-on-primary: #fff !default;
