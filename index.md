@@ -91,3 +91,4 @@ The Free plan has `replace`. The paid plans have [all the functions]({{ '/docs/f
 - [Functions]({{ '/docs/functions/' | relative_url }}): what each one does, with an example.
 - [Errors]({{ '/docs/errors/' | relative_url }}): what each error means.
 - [Slack]({{ '/docs/integrations/slack/' | relative_url }}): use it from a Slack command.
+- [n8n]({{ '/docs/integrations/n8n/' | relative_url }}): call it from a workflow.
