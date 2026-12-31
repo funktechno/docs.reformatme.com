@@ -265,6 +265,21 @@ td {
   color: var(--rm-link);
 }
 
+.rm-edit {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  align-self: center;
+  gap: 0.35rem;
+  min-height: 2rem;
+  padding: 0 0.75rem;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  color: var(--rm-link);
+}
+
 // ---------------------------------------------------------------------------------------------------------------
 // Parts used by the pages
 // ---------------------------------------------------------------------------------------------------------------

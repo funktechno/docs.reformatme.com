@@ -1,0 +1,7 @@
+{%- comment -%} The theme's own link is at the end of a page, in small text. This one is in view on a wide screen; on a phone the theme hides the header. {%- endcomment -%}
+{% unless page.path == '404.html' %}
+<a class="rm-edit" href="{{ site.gh_edit_repository }}/{{ site.gh_edit_view_mode }}/{{ site.gh_edit_branch }}/{{ page.path }}" title="{{ site.gh_edit_link_text }}">
+  <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M2.5 13.5l.7-3L10.7 3a1.4 1.4 0 0 1 2 0l.3.3a1.4 1.4 0 0 1 0 2l-7.5 7.5z"/></svg>
+  Edit page
+</a>
+{% endunless %}
