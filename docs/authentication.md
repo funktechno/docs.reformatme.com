@@ -16,7 +16,7 @@ redirect_from:
 
 ## Your key
 
-You make your key at [reformatme.com]({{ site.shop_url }}) under **My account, API keys**. It is shown once, so copy it when you make it. You can make a new one at any time; the old key stops working at once.
+You make your key at [reformatme.com]({{ site.shop_url }}) under **My account, API keys**. It is hidden there until you press **Show**; **Copy** copies it without showing it. **Replace my key** gives you a new one: the old key stops working at once and can no longer be looked up.
 
 Send the key in the `X-Api-Key` header:
 
